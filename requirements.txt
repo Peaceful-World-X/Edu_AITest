@@ -1,0 +1,67 @@
+# ================================================================================
+# AITest - 智能化软件测试技术演示项目 依赖包列表
+# ================================================================================
+#
+# 🌟 环境配置指南：
+# 1. 必备开发环境：VS Code + Python 3.10+
+# 2. 安装命令：pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# 3. 魔塔API：https://www.modelscope.cn/my/myaccesstoken (免费2000次/天)
+# 4. 课程资源：https://bhpan.buaa.edu.cn/link/AAEB542D0D3B3940AEB2E96D40BADC4819
+#
+# ================================================================================
+
+# ============ 核心依赖包 (所有Demo必需) ============
+
+# 🔬 Demo1: 软件缺陷预测 - 机器学习和数据科学基础
+torch>=2.0.0              # PyTorch深度学习框架 (Demo1神经网络, Demo8向量计算)
+pandas>=1.5.0             # 数据处理和分析 (Demo1数据集, Demo6数据处理)
+numpy>=1.17.3,<1.25.0     # 数值计算基础 (所有Demo的数学运算)
+scikit-learn>=1.3.0       # 机器学习工具 (Demo1模型评估)
+matplotlib>=3.5.0         # 数据可视化 (Demo1图表生成)
+seaborn>=0.11.0           # 统计可视化 (Demo1美化图表)
+
+# 🤖 Demo2,3,4,5: 大语言模型API调用
+openai>=1.0.0             # OpenAI兼容API客户端 (Demo3-5提示工程, 魔塔API调用)
+
+# 🔗 Demo2,7: 预训练模型和Transformers
+transformers>=4.30.0      # Hugging Face Transformers (Demo2中文BERT, Demo7模型微调)
+
+# ============ 可选依赖包 (按需安装) ============
+
+# 🎓 Demo7: 模型微调专用包 (仅Demo7需要)
+# unsloth>=2024.1         # 高效微调框架 (Demo7模型微调)
+# bitsandbytes>=0.41.0    # 量化训练支持 (Demo7内存优化)
+# accelerate>=0.20.0      # 分布式训练 (Demo7训练加速)
+# datasets>=2.14.0        # 数据集处理 (Demo7数据加载)
+
+# 📊 开发和调试工具 (开发环境推荐)
+# jupyter>=1.0.0         # Jupyter Notebook (Demo1,6,7的.ipynb文件)
+# ipykernel>=6.0.0       # Jupyter内核支持
+# pytest>=7.0.0          # 单元测试框架
+# tqdm>=4.64.0           # 进度条显示
+
+# 🌐 网络和工具库 (Demo6数据获取)
+# requests>=2.28.0       # HTTP请求 (Demo6 GitHub API调用)
+# beautifulsoup4>=4.11.0 # HTML解析 (Demo6网页数据提取)
+
+# 🖥️ GUI界面支持 (Demo2,6图形界面)
+# tkinter                 # Python标准库，无需安装 (Demo2,6 GUI界面)
+
+# ================================================================================
+# 📝 各Demo依赖说明：
+#
+# Demo1: torch, pandas, numpy, scikit-learn, matplotlib, seaborn
+# Demo2: openai, transformers (方案B需要), tkinter (标准库)
+# Demo3: openai (魔塔API调用)
+# Demo4: openai (魔塔API调用)
+# Demo5: openai (魔塔API调用)
+# Demo6: pandas, numpy, requests (可选), tkinter (标准库)
+# Demo7: transformers, unsloth (可选), datasets (可选)
+# Demo8: torch, numpy (向量计算)
+# Demo9: 综合使用以上所有技术
+#
+# 💡 提示：
+# - 基础学习只需安装核心依赖包
+# - Demo7模型微调需要GPU环境和额外的微调包
+# - 魔塔API需要注册并获取免费额度：https://www.modelscope.cn/
+# ================================================================================
