@@ -4,15 +4,32 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![AI](https://img.shields.io/badge/AI-Powered-orange.svg)](https://github.com)
 
-##  
+##
 
 AITest是一个全面的智能化软件测试技术演示项目，涵盖了从机器学习基础到高级AI技术在软件测试领域的应用。项目通过9个递进式演示案例，展示了现代AI技术如何革命性地改进软件测试流程。
 
 ## 🌟 环境配置指南
 
 ### 1. 必备开发环境
-- **VS Code** - 强大的代码编辑器
-- **Python 3.10+** - 请确保安装了Python 3.10或更高版本
+
+#### 必需软件下载地址
+- **Python 3.10.3**: [https://mirrors.aliyun.com/python-release/windows/python-3.10.3.exe](https://mirrors.aliyun.com/python-release/windows/python-3.10.3.exe)
+- **VS Code**: [https://code.visualstudio.com/](https://code.visualstudio.com/)
+
+#### 安装步骤
+1. **安装Python**
+   - 下载并运行Python安装程序
+   - ✅ 勾选 "Add Python to PATH"
+   - 选择 "Install Now"
+
+2. **安装VS Code**
+   - 下载并安装VS Code
+   - 推荐安装Python扩展
+
+3. **安装依赖包**
+   ```bash
+   pip install torch pandas numpy matplotlib seaborn scikit-learn
+   ```
 
 ### 2. 项目依赖安装
 ```bash
