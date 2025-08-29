@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-需求到测试——基于NLP的测试用例生成器主程序
-整合三种方案，提供统一的入口和交互界面
+需求规格化转换器——基于NLP的需求标准化工具主程序
+将自然语言需求描述转换为规格化的Gherkin格式需求描述
+整合三种NLP技术方案，提供统一的入口和交互界面
 """
 
 # ==================== API 配置区域 ====================
@@ -32,8 +33,9 @@ from src.llm_api_based import LLMAPIGenerator, test_llm_api_based
 
 def show_welcome():
     """显示欢迎信息"""
-    print("🚀 需求到测试——基于NLP的测试用例生成器")
+    print("🚀 需求规格化转换器——基于NLP的需求标准化工具")
     print("=" * 60)
+    print("💡 功能：将自然语言需求转换为规格化的Gherkin格式需求描述")
     print("💡 提示：如需使用方案C（LLM API），请在代码开头配置魔塔大模型API密钥")
     print("🔗 魔塔社区：www.modelscope.cn/home （每天免费2000次调用）")
     print()
