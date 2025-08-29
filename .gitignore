@@ -223,7 +223,7 @@ defect_prediction_model.pth
 your_dataset.csv
 
 # demo2
-demo2/src/bert-base-chinese-ner
+demo2/src/bert-base-chinese-ner/*
 
 # demo6
 小论文-面向大语言模型训练的单元测试数据集智能生成方法.pdf
