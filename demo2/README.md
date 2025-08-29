@@ -108,7 +108,6 @@ Feature: 用户登录功能
 
 2. **选择运行方式**：
    - **演示模式**：`python demo2.py` （自动演示所有方案）
-   - **交互模式**：`python demo2.py --interactive` （手动选择方案）
    - **单独测试**：`python rule_based.py` 等
 
 3. **安装依赖**（按需）：
@@ -121,7 +120,7 @@ Feature: 用户登录功能
 ## 💡 注意事项
 
 - **方案A**：无需网络，适合离线使用
-- **方案B**：首次运行需要下载模型文件，可提前使用 `git clone https://gitee.com/hf-models/bert-base-chinese-ner.git` 下载
+- **方案B**：首次运行需要下载模型文件，可提前使用 `git clone https://gitee.com/hf-models/bert-base-chinese-ner.git` 下载,或在给出的网盘中下载，并放入src的文件夹中。
 - **方案C**：需要魔塔大模型API密钥和网络连接，每天免费2000次调用，可在代码开头配置或运行时输入
 - **环境要求**：建议在conda环境中运行
 - **编码格式**：确保支持中文UTF-8编码
