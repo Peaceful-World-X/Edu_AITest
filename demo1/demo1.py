@@ -12,7 +12,7 @@
 
 import os
 import sys
-from src.data_preprocessing import load_and_preprocess_data
+from src2.data_preprocessing import load_and_preprocess_data
 
 def run_complete_pipeline():
     """
@@ -23,7 +23,7 @@ def run_complete_pipeline():
     # 步骤1: 生成数据集
     print("步骤1: 生成示例数据集...")
     try:
-        import src.generate_dataset as generate_dataset
+        import src2.generate_dataset as generate_dataset
         dataset = generate_dataset.generate_software_defect_dataset(n_samples=1000, n_features=8)
         generate_dataset.save_dataset(dataset, 'your_dataset.csv')
         print("✓ 数据集生成完成\n")
@@ -34,7 +34,7 @@ def run_complete_pipeline():
     # 步骤2: 训练模型
     print("步骤2: 训练神经网络模型...")
     try:
-        import src.train as train
+        import src2.train as train
         model, history = train.train_model(epochs=30, batch_size=32)
         print("✓ 模型训练完成\n")
     except Exception as e:
@@ -44,7 +44,7 @@ def run_complete_pipeline():
     # 步骤3: 评估模型
     print("步骤3: 评估模型性能...")
     try:
-        import src.evaluate as evaluate
+        import src2.evaluate as evaluate
         test_acc, test_loss = evaluate.evaluate_model()
         print("✓ 模型评估完成\n")
     except Exception as e:
@@ -54,7 +54,7 @@ def run_complete_pipeline():
     # 步骤4: 预测示例
     print("步骤4: 进行预测示例...")
     try:
-        import src.predict as predict
+        import src2.predict as predict
         predictions, probabilities = predict.batch_predict_examples()
         print("✓ 预测示例完成\n")
     except Exception as e:
