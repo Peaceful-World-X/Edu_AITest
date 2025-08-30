@@ -59,7 +59,7 @@ def comprehensive_chain_of_thought_prompt():
     print(prompt[:800] + "..." if len(prompt) > 800 else prompt)
     print("\n等待API响应...")
 
-    return call_model(messages)
+    print(call_model(messages))
 # =====================================================
 
 def main():
