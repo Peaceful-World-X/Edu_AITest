@@ -57,7 +57,7 @@ class FunctionAnalyzerApp:
 
         # 初始化GPT客户端
         self.gpt_client = GPTClient(
-            base_url="https://api.siliconflow.cn/v1",
+            base_url="https://api-inference.modelscope.cn/v1/",
             api_key="**************************************",  # 用户需要在GUI中输入
             model="Pro/deepseek-ai/DeepSeek-V3",
             temperature=0.25
