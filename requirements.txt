@@ -1,0 +1,30 @@
+# ================================================================================
+# AITest2 - 智能化软件测试技术演示项目 依赖包列表
+# ================================================================================
+#
+# 🌟 环境配置指南：
+# 1. 必备开发环境：VS Code + Python 3.10+
+# 2. 安装命令：pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# 3. 魔塔API：https://www.modelscope.cn/my/myaccesstoken (免费2000次/天)
+#
+# ================================================================================
+
+# Jupyter / notebook (use conda env edu_aitest as kernel; VS Code or browser)
+ipykernel>=7.2.0
+ipython>=8.37.0
+jupyter_client>=8.8.0
+jupyter_core>=5.9.1
+
+# Demo1: AI Theory
+# 01-Neural_Network.ipynb: PyTorch + plotting
+torch>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+# 03-LLM.ipynb: ChatLM-mini-Chinese via ModelScope
+modelscope>=1.11.0
+transformers>=4.36.0
+sentencepiece>=0.1.99
+
+# Demo2: 02-Prompt.ipynb — ModelScope OpenAI-compatible inference
+openai>=1.0.0
+
