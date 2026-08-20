@@ -1,13 +1,33 @@
-.venv
-__pycache__
+# Python environment and secrets
+.venv/
 .env
-**/.minimal_agent/
-.pytest_cache
-.ruff_cache
+
+# Python caches and test artifacts
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+**/.coverage
+**/htmlcov/
+**/*.egg-info/
+
+# Mini-Agent runtime data
+.minimal_agent/
+mini-agent/**/.minimal_agent/
+
+# Mini-Agent Python build output
+mini-agent/minimal_agent/build/
+mini-agent/minimal_agent/dist/
+mini-agent/minimal_agent/src/minimal_agent/server/static/
+
+# Mini-Agent Web dependencies and build output
+mini-agent/web/node_modules/
+mini-agent/web/dist/
+mini-agent/web/.vite/
+mini-agent/web/coverage/
+
+# Course-generated model and media files
 *.gguf
 02_LLM基础/*.png
 02_LLM基础/*.mp4
-# Built web UI bundle — produced by `make ui`, shipped in the wheel, never committed
-minimal_agent/src/minimal_agent/server/static/
-# uv build output
-minimal_agent/dist/
