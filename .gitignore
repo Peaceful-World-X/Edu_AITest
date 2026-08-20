@@ -4,6 +4,9 @@ __pycache__
 **/.minimal_agent/
 .pytest_cache
 .ruff_cache
+*.gguf
+02_LLM基础/*.png
+02_LLM基础/*.mp4
 # Built web UI bundle — produced by `make ui`, shipped in the wheel, never committed
 minimal_agent/src/minimal_agent/server/static/
 # uv build output

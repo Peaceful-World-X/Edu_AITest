@@ -1,0 +1,139 @@
+import { useCallback, useRef, useState } from "react";
+import type { Session, CreateSessionRequest } from "../../types/session";
+import { SessionList } from "../session/SessionList";
+import { NewSessionDialog } from "../session/NewSessionDialog";
+import { Terminal, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Button } from "../ui/Button";
+import { Text } from "../ui/Text";
+
+const MIN_WIDTH = 180;
+const MAX_WIDTH = 480;
+const DEFAULT_WIDTH = 256;
+const COLLAPSED_WIDTH = 56;
+
+interface SidebarProps {
+  sessions: Session[];
+  activeSessionId: string | null;
+  onSelect: (sessionId: string) => void;
+  onDelete: (sessionId: string) => Promise<void>;
+  onCreate: (req: CreateSessionRequest) => Promise<Session>;
+}
+
+export function Sidebar({
+  sessions,
+  activeSessionId,
+  onSelect,
+  onDelete,
+  onCreate,
+}: SidebarProps) {
+  const [width, setWidth] = useState(DEFAULT_WIDTH);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const sidebarRef = useRef<HTMLElement>(null);
+
+  const handleMouseDown = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      setIsDragging(true);
+
+      const startX = e.clientX;
+      const startWidth = isCollapsed ? COLLAPSED_WIDTH : width;
+
+      const handleMouseMove = (e: MouseEvent) => {
+        const newWidth = startWidth + (e.clientX - startX);
+
+        if (newWidth < MIN_WIDTH / 2) {
+          setIsCollapsed(true);
+        } else {
+          setIsCollapsed(false);
+          setWidth(Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, newWidth)));
+        }
+      };
+
+      const handleMouseUp = () => {
+        setIsDragging(false);
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+      };
+
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+    },
+    [width, isCollapsed],
+  );
+
+  const currentWidth = isCollapsed ? COLLAPSED_WIDTH : width;
+
+  return (
+    <div className="relative flex" style={{ width: currentWidth }}>
+      <aside
+        ref={sidebarRef}
+        className="flex flex-col h-full w-full border-r border-app-border bg-app-sidebar"
+        style={{ width: currentWidth }}
+      >
+        {/* Brand + collapse toggle */}
+        <div className="flex items-center justify-between h-14 px-3 border-b border-app-border">
+          {!isCollapsed && (
+            <div className="flex items-center gap-2 min-w-0">
+              <Terminal className="w-4 h-4 text-app-accent shrink-0" />
+              <Text variant="prose" as="span" className="text-sm font-semibold truncate">
+                minimal-agent
+              </Text>
+            </div>
+          )}
+          <Button
+            variant="icon"
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            className={`shrink-0 ${isCollapsed ? "mx-auto" : ""}`}
+            title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!isCollapsed}
+          >
+            {isCollapsed ? (
+              <PanelLeftOpen className="w-4 h-4" />
+            ) : (
+              <PanelLeftClose className="w-4 h-4" />
+            )}
+          </Button>
+        </div>
+
+        {/* New session button */}
+        <div className={isCollapsed ? "p-1.5" : "p-3"}>
+          {isCollapsed ? (
+            <Button
+              variant="ghost"
+              block
+              onClick={() => setIsCollapsed(false)}
+              className="p-2"
+              title="New Session"
+              aria-label="New Session"
+            >
+              <span className="text-lg">+</span>
+            </Button>
+          ) : (
+            <NewSessionDialog onCreate={onCreate} />
+          )}
+        </div>
+
+        {/* Session list */}
+        <div className="flex-1 overflow-y-auto">
+          <SessionList
+            sessions={sessions}
+            activeSessionId={activeSessionId}
+            isCollapsed={isCollapsed}
+            onSelect={onSelect}
+            onDelete={onDelete}
+          />
+        </div>
+      </aside>
+
+      {/* Drag handle */}
+      <div
+        onMouseDown={handleMouseDown}
+        className={`absolute top-0 right-0 w-1 h-full cursor-col-resize z-10
+          hover:bg-app-accent/25 active:bg-app-accent/40 transition-app
+          ${isDragging ? "bg-app-accent/40" : ""}`}
+      />
+    </div>
+  );
+}
