@@ -5,7 +5,7 @@ description = "General purpose agent harness inspired by Claude Code"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-license-files = ["LICENSE"]
+# license-files = ["LICENSE"]
 authors = [{ name = "Ahmad Farhan Ishraq" }]
 keywords = ["agent", "llm", "ai", "tools", "agent-harness"]
 classifiers = [
