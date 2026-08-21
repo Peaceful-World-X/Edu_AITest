@@ -1,6 +1,23 @@
 @echo off
-chcp 65001 >nul
-setlocal
+setlocal EnableExtensions DisableDelayedExpansion
+
+REM Encoding: UTF-8 without BOM, using CRLF line endings.
+REM Keep this initialization block ASCII-only so CMD can switch code pages safely.
+for /f "tokens=2 delims=:" %%I in ('chcp') do set "ORIGINAL_CODE_PAGE=%%I"
+set "ORIGINAL_CODE_PAGE=%ORIGINAL_CODE_PAGE: =%"
+
+chcp 65001 >nul 2>&1
+if errorlevel 1 (
+    echo [ERROR] Unable to switch the console to UTF-8.
+    endlocal
+    exit /b 1
+)
+
+REM 统一 Python、uv 和子进程的文本输出编码，并关闭可能乱码的动态进度条
+set "PYTHONUTF8=1"
+set "PYTHONIOENCODING=utf-8"
+set "UV_NO_PROGRESS=1"
+set "NO_COLOR=1"
 
 REM ==================================================
 REM 获取目录
@@ -35,14 +52,14 @@ REM ==================================================
 echo [1/6] 正在安装 uv...
 echo.
 
-powershell -NoProfile -ExecutionPolicy ByPass -Command "irm https://astral.sh/uv/install.ps1 | iex"
+powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -Command ^
+"$utf8 = [System.Text.UTF8Encoding]::new($false); [Console]::InputEncoding = $utf8; [Console]::OutputEncoding = $utf8; $OutputEncoding = $utf8; iex (irm 'https://astral.sh/uv/install.ps1')"
 
 if errorlevel 1 (
     echo.
     echo [错误] uv 安装失败！
     echo 请检查网络连接后重新运行本脚本。
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo.
@@ -65,8 +82,7 @@ if not exist "%UV_BIN%\uv.exe" (
     echo 预期位置：
     echo %UV_BIN%\uv.exe
     echo.
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo uv 安装目录：
@@ -79,8 +95,7 @@ uv --version
 if errorlevel 1 (
     echo.
     echo [错误] uv 命令无法正常使用！
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo.
@@ -94,14 +109,13 @@ echo.
 
 set "UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple/"
 
-powershell -NoProfile -ExecutionPolicy ByPass -Command ^
-"[Environment]::SetEnvironmentVariable('UV_DEFAULT_INDEX', 'https://pypi.tuna.tsinghua.edu.cn/simple/', 'User')"
+powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -Command ^
+"$utf8 = [System.Text.UTF8Encoding]::new($false); [Console]::InputEncoding = $utf8; [Console]::OutputEncoding = $utf8; $OutputEncoding = $utf8; [Environment]::SetEnvironmentVariable('UV_DEFAULT_INDEX', 'https://pypi.tuna.tsinghua.edu.cn/simple/', 'User')"
 
 if errorlevel 1 (
     echo.
     echo [错误] 清华 PyPI 镜像源配置失败！
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo 当前 Python 软件包下载源：
@@ -120,8 +134,7 @@ uv python install 3.11
 if errorlevel 1 (
     echo.
     echo [错误] Python 3.11 安装失败！
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo.
@@ -135,8 +148,7 @@ uv run --python 3.11 python --version
 if errorlevel 1 (
     echo.
     echo [错误] Python 3.11 检查失败！
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo.
@@ -163,8 +175,7 @@ if not exist "%SETUP_DIR%\uv.lock" (
     echo 预期位置：
     echo %SETUP_DIR%\uv.lock
     echo.
-    pause
-    exit /b 1
+    goto :failed
 )
 
 if not exist "%SETUP_DIR%\pyproject.toml" (
@@ -174,8 +185,7 @@ if not exist "%SETUP_DIR%\pyproject.toml" (
     echo 预期位置：
     echo %SETUP_DIR%\pyproject.toml
     echo.
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo 已找到项目配置文件：
@@ -195,8 +205,7 @@ uv sync --frozen --python 3.11
 if errorlevel 1 (
     echo.
     echo [错误] 项目依赖安装失败！
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo.
@@ -225,14 +234,13 @@ if exist "%UV_PROJECT_ENVIRONMENT%\Scripts\python.exe" (
     "%UV_PROJECT_ENVIRONMENT%\Scripts\python.exe" --version
 ) else (
     echo [错误] 未找到 .venv 虚拟环境！
-    pause
-    exit /b 1
+    goto :failed
 )
 
 echo --------------------------------------------------
 echo.
 echo ==================================================
-echo             ✅️环境安装成功！
+echo               环境安装成功！
 echo ==================================================
 echo.
 
@@ -254,4 +262,14 @@ echo ==================================================
 echo.
 
 pause
-endlocal
+set "EXIT_CODE=0"
+goto :finish
+
+:failed
+pause
+set "EXIT_CODE=1"
+
+:finish
+REM 恢复用户原来的控制台代码页，避免脚本结束后影响当前终端
+if defined ORIGINAL_CODE_PAGE chcp %ORIGINAL_CODE_PAGE% >nul 2>&1
+endlocal & exit /b %EXIT_CODE%

@@ -31,7 +31,7 @@
 
 - [ModelScope 魔搭社区](https://modelscope.cn/models)：查找、下载和体验开源模型
 - [OpenRouter](https://openrouter.ai/models)：查看并调用不同厂商的模型
-- [Can I Run AI?](https://www.canirun.ai)：评估本地设备运行 AI 模型的能力
+- [Can I Run AI?](https://www.canirun.ai/models)：评估本地设备运行 AI 模型的能力
 
 ### 📊 AI 模型榜单
 
@@ -146,7 +146,7 @@ python video_gen.py
 - https://www.runoob.com/ai-agent/ai-agent-tutorial.html
 - https://datawhalechina.github.io/hello-agents
 - https://bojieli.github.io/ai-agent-book
-
+- https://www.runoob.com/opencode/opencode-tutorial.html
 ```bash
 # 安装 opencode cli
 npm install -g opencode-ai
