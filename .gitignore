@@ -31,3 +31,6 @@ mini-agent/web/coverage/
 *.gguf
 02_LLM基础/*.png
 02_LLM基础/*.mp4
+
+# Agent conversation logs may contain complete user and tool content
+*.log

@@ -143,10 +143,11 @@ python video_gen.py
 # 03_Agent基础
 
 ## 智能体 Agent
-- https://www.runoob.com/ai-agent/ai-agent-tutorial.html
 - https://datawhalechina.github.io/hello-agents
 - https://bojieli.github.io/ai-agent-book
+- https://www.runoob.com/ai-agent/ai-agent-tutorial.html
 - https://www.runoob.com/opencode/opencode-tutorial.html
+
 ```bash
 # 安装 opencode cli
 npm install -g opencode-ai
@@ -178,16 +179,25 @@ https://my.feishu.cn/wiki/OCY5wzbGhiLDr8kMulkcLLuSnQd
 
 ## RAG 知识库（Retrieval Augmented Generation，检索增强生成）
 https://www.runoob.com/ai/ai-rag.html
-- 在线演示: https://jishuba.cn/rag-visualizer
+- 在线演示: https://jishuba.cn/rag-visualizer/
 
 ## Tools 工具（Tool Calling）
 - https://www.runoob.com/ai-agent/ai-agent-function-calling.html
+
+```bash
+.\.venv\Scripts\activate
+cd 03_Agent基础
+python online_chat_plus.py
+# 或者
+.\.venv\Scripts\python.exe .\03_Agent基础\online_chat_plus.py
+```
 
 ## MCP 服务（Model Context Protocol，模型上下文协议）
 - https://www.runoob.com/np/mcp-protocol.html
 
 ## Skills 技能
 - https://www.runoob.com/skills/how-skills-work.html
+- https://docs.trae.cn/ide_best-practice-for-how-to-write-a-good-skill
 1. Skills 仓库
    - https://skillsmp.com/
    - https://skills.sh/
